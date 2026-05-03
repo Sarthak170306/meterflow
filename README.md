@@ -1,64 +1,110 @@
-# MeterFlow – Usage-Based API Billing Platform 🚀
+<div align="center">
+  <h1>🚀 MeterFlow</h1>
+  <p><b>Enterprise-Grade SaaS API Gateway & Billing Platform</b></p>
+</div>
 
-MeterFlow is a full-stack SaaS platform that allows developers to create APIs, generate API keys, track usage (per request), apply rate limiting, and calculate billing based on usage. It simulates real-world systems used by API companies like Stripe Billing, AWS API Gateway, and OpenAI.
+<br />
 
-## Features
-- **Authentication System:** Secure JWT login/signup with Role-based access (Admin, API Owner, Consumer).
-- **API Management:** Create custom API gateways, generate, revoke, and rotate API keys securely.
-- **API Gateway Layer:** A core proxy middleware that intercepts requests, validates API keys, proxies the request using Axios, and logs the response latency and status.
-- **Rate Limiting:** Protects the upstream APIs from abuse by tracking requests per minute.
-- **Billing Engine:** Usage-based billing calculation (e.g., Free 1000 requests, then ₹0.5 / 100 requests).
-- **Dashboard Analytics:** Visual representation of API usage over time using Recharts.
+MeterFlow is a modern, usage-based API Gateway platform designed for developers and businesses to securely register, manage, and monetize APIs. It features a stunning, premium glassmorphism dashboard, real-time usage analytics, secure API key management, and an automated billing system.
 
-## Tech Stack
-**Frontend:**
-- React (Vite)
-- Tailwind CSS (Premium Glassmorphism Design)
-- Recharts (Usage Graphs)
-- React Query (Data Fetching)
-- Lucide React (Icons)
+---
 
-**Backend:**
-- Node.js & Express.js
-- MongoDB & Mongoose (with indexing for fast log querying)
-- Axios (Proxy forwarding)
-- Express Rate Limit (DDoS Protection)
+## ✨ Key Features
 
-## Submission Links
-- **GitHub Backend Link:** `[YOUR_BACKEND_GITHUB_LINK_HERE]`
-- **GitHub Frontend Link:** `[YOUR_FRONTEND_GITHUB_LINK_HERE]`
-- **Backend Deployment:** `[YOUR_BACKEND_DEPLOY_LINK_HERE]` (e.g. Render/Railway)
-- **Frontend Deployment:** `[YOUR_FRONTEND_DEPLOY_LINK_HERE]` (e.g. Vercel)
-- **Demo Video:** `[LINK_TO_SCREEN_RECORDING_HERE]`
+- **🔐 Secure Authentication & Authorization**: Robust JWT-based authentication with protected routes.
+- **🔑 Advanced API Key Management**: Generate, rotate, and securely manage API keys. Keys are **SHA-256 hashed** in the database with a highly secure "reveal-once" generation mechanism.
+- **📈 Real-Time Analytics Dashboard**: Interactive charts and data visualizations (using Recharts) for tracking API traffic, error rates, and latency.
+- **💳 Usage-Based Billing Engine**: Automatically calculates costs based on API usage metrics and generates simulated invoices and payments.
+- **🛡️ API Gateway Routing & Rate Limiting**: Centralized management of incoming API requests to prevent abuse and ensure high availability.
+- **🧪 API Playground**: A built-in, fully functional testing environment to execute live API calls directly from the browser.
+- **🎨 Premium Glassmorphism UI**: Beautiful, highly responsive user interface crafted with React and Tailwind CSS, featuring smooth micro-animations.
 
-## Setup Instructions
+---
 
-### Backend Setup
+## 🛠️ Technology Stack
+
+### **Frontend**
+- **Framework:** React.js (bootstrapped with Vite)
+- **Styling:** Tailwind CSS (Custom Glassmorphism UI)
+- **Data Visualization:** Recharts
+- **Icons:** Lucide React
+- **Routing:** React Router DOM
+
+### **Backend**
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** MongoDB with Mongoose ODM
+- **Security:** bcryptjs, crypto, JSON Web Tokens (JWT)
+- **Architecture:** MVC (Model-View-Controller) Pattern
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the project on your local machine.
+
+### Prerequisites
+- Node.js (v16+)
+- MongoDB (Local instance or MongoDB Atlas cluster)
+- Git
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Sarthak170306/meterflow.git
+cd meterflow
+```
+
+### 2. Backend Configuration
+Navigate to the backend directory and install dependencies:
 ```bash
 cd backend
 npm install
-# Create a .env file with PORT, MONGO_URI, and JWT_SECRET
+```
+
+Create a `.env` file in the `backend` directory and add your environment variables:
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+JWT_EXPIRES_IN=30d
+NODE_ENV=development
+```
+
+Start the backend server:
+```bash
 npm run dev
 ```
 
-### Frontend Setup
+### 3. Frontend Configuration
+Open a new terminal, navigate to the frontend directory, and install dependencies:
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file in the `frontend` directory:
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend application:
+```bash
 npm run dev
 ```
 
-## Screenshots
-*(Replace the brackets with actual image URLs of your frontend)*
+---
 
-**1. Platform Dashboard**
-![Dashboard Screenshot]([INSERT_DASHBOARD_IMAGE_URL])
+## 📸 Platform Highlights
 
-**2. API Management & Key Rotation**
-![API Keys Screenshot]([INSERT_API_KEYS_IMAGE_URL])
+*(Ensure to upload your screenshots to the repository and link them here for the best presentation)*
 
-**3. Usage-Based Billing**
-![Billing Screenshot]([INSERT_BILLING_IMAGE_URL])
+- **Platform Dashboard:** View real-time API metrics and health status.
+- **API Management:** Create APIs, manage endpoints, and rotate access keys securely.
+- **Billing Portal:** Review monthly usage, view invoices, and process simulated payments.
+- **Live Playground:** Test endpoints instantly without third-party tools like Postman.
 
 ---
-*Built with ❤️ by Sarthak Sharma*
+
+<div align="center">
+  <i>Developed with ❤️ by Sarthak Sharma for Internship Submission.</i>
+</div>
